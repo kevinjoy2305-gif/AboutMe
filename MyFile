@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>About Me Page with Weather & Map</title>
+    <style>
+        body {
+            background-color: cyan;
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+        }
+
+        .container {
+            max-width: 600px;
+            background: white;
+            margin: 50px auto;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 0 15px rgba(0,0,0,0.2);
+            text-align: center;
+        }
+
+        h1, h2, h3 {
+            color: #005b66;
+        }
+
+        ul {
+            text-align: left;
+            display: inline-block;
+        }
+
+        #weatherBox {
+            margin-top: 20px;
+            padding: 20px;
+            background: #e0ffff;
+            border-radius: 10px;
+        }
+
+        #map {
+            height: 300px;
+            width: 100%;
+            margin-top: 20px;
+            border-radius: 10px;
+        }
+    </style>
+
+    <!-- Leaflet Map CSS -->
+    <link rel="stylesheet" href="https://unpkg.com/leaflet/dist/leaflet.css" />
+
+</head>
+<body>
+
+    <div class="container">
+        <h1>About Me</h1>
+        <p>My name is Kev Joy. I am a student who enjoys learning new things and exploring different fields.</p>
+
+        <h2>My Hobbies</h2>
+        <ul>
+            <li>Reading books</li>
+            <li>Playing sports</li>
+            <li>Listening to music</li>
+            <li>Exploring technology</li>
+        </ul>
+
+        <h3>My Goals</h3>
+        <ul>
+            <li>Learn new skills every day</li>
+            <li>Become strong in programming</li>
+            <li>Stay healthy and consistent</li>
+            <li>Build a successful career in tech</li>
+        </ul>
+
+        <h2>Hyderabad Weather</h2>
+        <div id="weatherBox">Loading weather...</div>
+
+        <h2>Hyderabad Map</h2>
+        <div id="map"></div>
+    </div>
+
+    <!-- Leaflet Map JS -->
+    <script src="https://unpkg.com/leaflet/dist/leaflet.js"></script>
+
+    <script>
+        // -------------------------------
+        // WEATHER WIDGET USING WeatherAPI
+        // -------------------------------
+        const apiKey = "YOUR_API_KEY_HERE";
+
+        fetch(`https://api.weatherapi.com/v1/current.json?key=${apiKey}&q=Hyderabad`)
+            .then(response => response.json())
+            .then(data => {
+                document.getElementById("weatherBox").innerHTML = `
+                    <h3>${data.location.name}</h3>
+                    <p><strong>Temperature:</strong> ${data.current.temp_c}°C</p>
+                    <p><strong>Condition:</strong> ${data.current.condition.text}</p>
+                    <img src="${data.current.condition.icon}" />
+                `;
+            })
+            .catch(error => {
+                document.getElementById("weatherBox").innerHTML = "Unable to load weather.";
+            });
+
+        // -------------------------------
+        // MAP WIDGET USING LEAFLET + OSM
+        // -------------------------------
+        const map = L.map('map').setView([17.3850, 78.4867], 12); // Hyderabad coords
+
+        L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+            attribution: '© OpenStreetMap'
+        }).addTo(map);
+
+        L.marker([17.3850, 78.4867])
+            .addTo(map)
+            .bindPopup("Hyderabad, India")
+            .openPopup();
+    </script>
+
+</body>
+</html>
